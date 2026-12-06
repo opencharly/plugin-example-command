@@ -8,10 +8,11 @@
 // (registerPluginUnitSchema); a self-contained schema that will not splice is a LOUD
 // load failure.
 //
-// NO GO CONSUMER: the plugin declares no typed `plugin_input` (its authored input is
-// its pass-through CLI grammar), so this schema generates NO `params` package and has
-// NO `cue exp gengotypes` artifact — it is the SERVED documentation/config surface,
-// not a code-generation source.
+// NO TYPED plugin_input: the plugin's authored input is its pass-through CLI grammar,
+// so nothing in its Go imports the generated projection. The projection still exists
+// (params/cue_types_gen.go, produced by the canonical `schemaparams.Generate` that
+// `charly candy params` runs) and `charly candy params --check` keeps it current;
+// this schema is also the SERVED declaration surface over Describe.
 //
 // It DOCUMENTS the `command: examplecommand` contract (the `OpRun {args: [...]}` envelope).
 #ExampleCommandPlugin: {
