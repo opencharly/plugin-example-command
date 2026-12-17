@@ -1,23 +1,22 @@
 # plugin-example-command
 
-The reference **command-class** plugin (`command:examplecommand`) — a plugin that
-contributes a real top-level CLI verb to charly.
+The reference **subcommand-class** plugin (`subcommand:examplecommand`) — a plugin
+that contributes a real top-level CLI verb to charly.
 
-On `charly examplecommand <args…>`, charly's CLI dispatch resolves this plugin's
-binary (host-built from source, or baked into a deployed image) and execs it with
-the pass-through tokens in CLI mode. The plugin owns real terminal stdio and does
-one observable thing: it prints the joined args to stdout, so a test can assert
-the command ran, received its args, and reached a real stdout.
+The plugin serves the `run` row of the one method-table service: the first terminal
+frame carries `#RunInput{config}` with `{"args": [...]}`, and the command prints the
+joined args to stdout. It does one observable thing: print the joined args, so a
+test can assert the command ran, received its args, and reached a real stdout.
+Both placements share the same server (`NewServer()`): compiled into charly in
+process, or served out of process from `cmd/serve`.
 
 ## What it provides
 
 | Capability | Surface |
 |---|---|
-| `command:examplecommand` | the `charly examplecommand <args…>` CLI verb |
+| `subcommand:examplecommand` | the `charly examplecommand <args…>` CLI verb |
 
-The command class is external-capable: charly prescans `examplecommand` into the
-CLI grammar and fork/execs the plugin binary on invocation. It is the
-command-class companion of the verb-class `plugin-example-external`.
+It is the subcommand-class companion of the verb-class `plugin-example-external`.
 
 ## How to use it
 
@@ -30,8 +29,8 @@ charly examplecommand hello world
 
 ## Layout
 
-- `candy/plugin-example-command/` — the plugin module: `plugin.go` (the provider
-  + `NewProvider()`/`NewMeta()` + `CliMain`/`runCommand`),
+- `candy/plugin-example-command/` — the plugin module: `plugin.go` (the typed
+  `CharlyServer` row + `NewServer()`/`NewMeta()` + `CliMain`/`runCommand`),
   `schema/examplecommand.cue` (the served declaration surface),
   `params/cue_types_gen.go`, `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`).
