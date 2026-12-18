@@ -1,7 +1,7 @@
 # AGENTS.md — plugin-example-command
 
 Standalone plugin repo for the `examplecommand` capability
-(`command:examplecommand`) — the reference out-of-tree command-class plugin. The
+(`subcommand:examplecommand`) — the reference out-of-tree subcommand plugin. The
 plugin is a Go module at `candy/plugin-example-command/` (module path
 `github.com/opencharly/plugin-example-command/candy/plugin-example-command`); the
 root `charly.yml` only declares `discover: candy` so the repo is a project and
@@ -11,18 +11,18 @@ Canonical files:
 
 - `candy/plugin-example-command/charly.yml` — the `plugin-example-command:`
   candy entity (`plugin:` block, `plan:` check).
-- `candy/plugin-example-command/plugin.go` — the provider (`NewProvider()` +
+- `candy/plugin-example-command/plugin.go` — the typed server (`NewServer()` +
   `NewMeta()` + `CliMain`/`runCommand`).
 - `candy/plugin-example-command/schema/examplecommand.cue` — the served
   declaration surface.
 - `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 - `README.md` — user overview only; never agent guidance.
 
-## Load these skills first (R0)
+## Load these skills first (C0)
 
 - `/charly-internals:plugin` — the plugin authoring reference: the `plugin:`
-  block, the unified Provider model (incl. the `command` class), the per-plugin
-  CUE-schema contract, placement. Load before touching the provider or schema.
+  block, the method-table roles (incl. `subcommand`), the per-plugin
+  CUE-schema contract, placement. Load before touching the server or schema.
 - `/charly-internals:git-workflow` — before any git/PR action.
 
 ## Build / validate / test
@@ -30,22 +30,22 @@ Canonical files:
 - `go build ./...` in `candy/plugin-example-command/` — compile the plugin
   module.
 - `go test ./...` in `candy/plugin-example-command/` — the plugin's Go tests
-  (`schema_serve_test.go`).
+  (`schema_serve_test.go`, `run_test.go`).
 - `charly box validate` at the repo root — the structural check (the candy +
   `plugin:` block, CUE schema).
 - The merge gate is the **org-wide** `charly/pr-validator` (required check
   `validate / validate`, defined in `opencharly/.github`); this repo has **no**
   per-repo candy gate.
 - The full `charly examplecommand` end-to-end is exercised by the Go e2e + the
-  live R10, not by the candy's build-context `plan:` check.
+  fresh disposable proof (C11), not by the candy's build-context `plan:` check.
 
 ## Modify this repo
 
 - Edit the `plugin-example-command:` candy entity, the Go source, and
   `schema/examplecommand.cue` **together**.
-- The command is **external-capable** (charly prescans it into the CLI grammar
-  and fork/execs the binary); keep `CliMain` and the in-proc `Invoke(OpRun)` path
-  consistent.
+- The command serves the `run` row over the method-table service; keep the
+  in-process `NewServer()` and the out-of-process `cmd/serve` entrypoint on the
+  same server, and `CliMain` consistent with `runCommand`.
 
 ## Landing
 

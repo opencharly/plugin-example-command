@@ -14,7 +14,7 @@
 // `charly candy params` runs) and `charly candy params --check` keeps it current;
 // this schema is also the SERVED declaration surface over Describe.
 //
-// It DOCUMENTS the `command: examplecommand` contract (the `OpRun {args: [...]}` envelope).
+// It DOCUMENTS the `subcommand: examplecommand` contract (the `run` row `#RunInput{config}` carrying `{args: [...]}`).
 #ExampleCommandPlugin: {
 	// The command word the plugin serves.
 	command: "examplecommand"
