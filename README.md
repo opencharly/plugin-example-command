@@ -1,6 +1,6 @@
 # plugin-example-command
 
-The reference **subcommand-class** plugin (`subcommand:examplecommand`) — a plugin
+The reference **subcommand** plugin (`subcommand:examplecommand`) — a plugin
 that contributes a real top-level CLI verb to charly.
 
 The plugin serves the `run` row of the one method-table service: the first terminal
@@ -16,7 +16,7 @@ process, or served out of process from `cmd/serve`.
 |---|---|
 | `subcommand:examplecommand` | the `charly examplecommand <args…>` CLI verb |
 
-It is the subcommand-class companion of the verb-class `plugin-example-external`.
+It is the subcommand companion of the verb `plugin-example-external`.
 
 ## How to use it
 
@@ -38,8 +38,8 @@ charly examplecommand hello world
 
 ## Related
 
-- Owning skill: `/charly-internals:plugin` — the plugin/provider model (incl. the
-  `command` class). This candy carries no `skill:` entity of its own; the gap is
+- Owning skill: `/charly-internals:plugin` — the plugin model (incl. the
+  `subcommand` role). This candy carries no `skill:` entity of its own; the gap is
   tracked in
   [opencharly/opencharly#291](https://github.com/opencharly/opencharly/issues/291).
 - [`opencharly/charly`](https://github.com/opencharly/charly) — the charly CLI.
